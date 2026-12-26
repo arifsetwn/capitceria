@@ -1,0 +1,47 @@
+# Capit Ceria
+
+[Panduan deploy Dokploy](DOKPLOY.md)
+Game mesin capit keluarga untuk browser TV dan HP. Jalankan dengan Node.js 22 dari folder proyek.
+
+```sh
+npm ci
+npm run dev
+```
+
+Buka alamat jaringan yang ditampilkan terminal pada TV. Sambungkan HP ke Wi-Fi yang sama dan pindai QR atau ketik alamat /hp lalu masukkan kode enam digit. Jika komputer punya beberapa alamat jaringan, buka alamat IP LAN yang bisa dijangkau HP pada TV. Variabel PUBLIC_URL dapat dipakai untuk menentukan alamat dasar secara manual tanpa garis miring penutup. Port bawaan 5198.
+
+Tekan Mulai di HP. Geser joystick ke arah boneka hingga cincin utuh, lalu tekan CAPIT. Latihan bebas waktu bisa dilewati. Setelah itu kumpulkan tiga jenis boneka dalam enam kesempatan. Pilih Lanjut untuk memulai giliran berikutnya.
+
+Suara awal mati. Aktifkan melalui tombol TV dengan arah dan OK atau lewat Jeda di HP. Bila browser membutuhkan interaksi lokal, tekan OK di TV. Escape membuka konfirmasi keluar.
+
+![Arena permainan](docs/arena.png)
+
+## Pengujian
+
+Jalankan `npm test` untuk logika sasaran dan rel. Dengan server aktif di port bawaan dan Google Chrome terpasang, jalankan `npm run test:browser` untuk simulasi TV dan HP.
+
+Fase 5 belum diterapkan. Menutup tab HP mengakhiri ruang. Pengujian TV fisik, jarak pandang, latensi, dan ketahanan sesi masih diperlukan.
+
+## Fitur keluarga
+
+Putar HP ke lanskap setelah tersambung. Jika rotasi otomatis terkunci, aktifkan rotasi di perangkat. Kembali ke potret saat membidik akan menjeda permainan.
+
+- Pada giliran keempat, arahkan Super Capit hingga cincin utuh. Bintang emas menunjukkan hingga tiga benda yang akan terangkat.
+- Kejar boneka nakal berbintang merah. Ia berhenti saat dibidik tepat.
+- Coba Mystery Box untuk mendapatkan boneka kejutan. Sandal masuk album tanpa menambah jenis boneka dalam misi.
+- Tekan **Album Koleksi** di HP untuk melihat delapan koleksi di TV. Data tersimpan di browser TV pada alamat yang sama. Menghapus data situs juga menghapus album.
+
+![Controller lanskap](docs/controller.png)
+![Album di TV](docs/album.png)
+
+## TV dengan RAM 2 GB
+
+Gunakan tombol kualitas di sebelah pengaturan suara pada lobi atau saat jeda. Pilihan disimpan di browser TV.
+
+- **Auto** memilih Ringan untuk browser TV yang dikenali atau perangkat yang melaporkan RAM maksimal 2 GB. Jika rata-rata render saat bermain di bawah 29 fps selama 3 detik, Auto beralih ke Ringan hingga halaman dimuat ulang.
+- **Ringan** memakai kanvas 1280 × 720 dan membatasi animasi permainan hingga 30 fps. Pilih ini bila TV tidak terdeteksi.
+- **Penuh** memakai 1600 × 900 dan mengikuti laju penyegaran layar.
+
+Lobi dibatasi hingga 20 fps. Layar statis seperti jeda dan album berhenti menggambar sampai ada perubahan. Semua mode menggunakan kembali gambar boneka diam. Cincin, gerakan, ekspresi, dan aturan hadiah tetap aktif.
+
+Jalankan `npm run perf` saat server aktif untuk mengukur laju gambar dan waktu tugas browser di Chrome pada CPU yang diperlambat 4×. Simulasi mengatur nilai deviceMemory ke 2 untuk menguji pemilihan mode. Simulasi tidak membatasi RAM fisik. Periksa juga pada TV target.

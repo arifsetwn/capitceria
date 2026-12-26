@@ -1,0 +1,53 @@
+@font-face{font-family:Lilita;src:url(/title.woff2)}
+@font-face{font-family:Nunito;src:url(/body.woff2);font-weight:900}
+*{box-sizing:border-box;touch-action:none;user-select:none}
+body{margin:0;display:grid;place-items:center;height:100vh;height:100dvh;background:#381f43;color:#442541;font:900 22px Nunito,sans-serif;text-align:center;overflow:hidden}
+.tv{position:relative;width:min(100vw,177.777vh);height:min(56.25vw,100vh);font-size:min(2.18vw,3.876vh)}
+canvas,#panel{position:absolute;inset:0;width:100%;height:100%}
+#panel,.phone{display:flex;align-items:center;justify-content:center}
+.ticket,.card{background:#fff9e8;border:.15em solid #542547;border-radius:1.35em;box-shadow:0 .22em #832948,inset 0 0 0 .2em white,inset 0 0 0 .28em #ffcfac;padding:1em}
+.ticket{position:absolute;right:6%;top:12%;width:34%;height:76%;display:flex;align-items:center;justify-content:space-evenly;flex-direction:column;font-size:.91em;padding:.6em}
+.ticket img{height:55%;border-radius:.6em}
+h1,strong,button{font:normal 1.55em Lilita,sans-serif;margin:0}
+.ticket h1{color:#cb284c}
+.ticket div{font-size:.79em}
+strong{background:#ffe5bd;border-radius:.35em;padding:.04em .45em;letter-spacing:.12em}
+.card{max-width:82%;line-height:1.6}
+.card h1{color:#d52b54;margin-bottom:.25em}
+button{cursor:pointer;border:.09em solid #492344;color:#442541;border-radius:2em;background:#ffda59;padding:.33em .85em;font-size:1em;box-shadow:0 .14em #692347}
+button:focus-visible{outline:5px solid #00ffff}
+button:active{transform:translateY(4px);box-shadow:none}
+nav{position:absolute;bottom:6.5%;left:6%;font-size:.76em}
+nav button,header button{background:#fff9e8;margin-right:.3em}
+.phone{width:100vw;height:100%;background:radial-gradient(#ffffff38 2px,transparent 3px) 0 0/26px 26px,linear-gradient(#73dde6,#b5f7e8);font-size:clamp(16px,4vmin,24px)}
+.phone .card{display:flex;flex-direction:column;gap:.55em;min-width:min(320px,90vw);max-height:98vh;padding:1.25em}
+input{font:32px monospace;width:100%;text-align:center;letter-spacing:.22em;border-radius:10px;border:3px solid #492344;user-select:text}
+small{color:#b4254d}
+header{position:absolute;top:4%;width:94%;display:flex;justify-content:space-between;align-items:center}
+#pad,#grab{position:absolute;top:56%;transform:translate(-50%,-50%);left:26%}
+#pad{width:48%;height:74%;display:grid;place-items:center}
+#pad:before,#knob,#grab{border-radius:50%;border:5px solid #472747;box-shadow:0 8px #662746,inset 0 6px #ffffff80}
+#pad:before{content:'';width:46vmin;height:46vmin;background:repeating-radial-gradient(#544873 0 19px,#473965 20px 24px)}
+#knob{position:absolute;width:23vmin;height:23vmin;left:50%;top:50%;margin:-11.5vmin;background:radial-gradient(circle at 36% 21%,white 0 7%,#ff71ce 9%,#fa3757 58%,#b62553)}
+#grab{left:76%;width:max(112px,42vmin);height:max(112px,42vmin);background:#ff4160;color:white;font-size:10vmin;text-shadow:0 4px #b5294f}
+#grab:active{background:#c92345}
+.album canvas{display:block;position:static;width:68vw;width:min(68vw,120vh);height:auto;margin:.35em auto}
+.album{padding:.6em}
+.album small{color:#50294a}
+.album button{margin-left:1em}
+.phone.rotate>*{display:none}
+.phone.rotate:before{content:"Putar HP ke posisi lanskap";font:7vw Lilita;position:absolute;top:56%}
+.phone.rotate:after{content:"";width:26vw;height:13vw;border:1.5vw solid #442541;border-radius:3vw;box-shadow:inset 3vw 0 #442541;position:absolute;top:34%;background:#ffda59;animation:rotateHint 2s infinite ease-in-out}
+@keyframes rotateHint{0%,15%{transform:rotate(-90deg)}55%,100%{transform:rotate(0)}}
+@media(orientation:landscape){
+ .phone{background:radial-gradient(#ffffff45 2px,transparent 3px) 0 0/24px 24px,linear-gradient(#61cfdc,#abf7df);box-shadow:inset 0 0 0 1.6vmin #ff4566,inset 0 0 0 2.4vmin #ffefbd}
+ .phone .card{padding:.85em;gap:.5em;font-size:clamp(14px,4vmin,24px)}
+ .phone .card button{min-height:2.2em}
+ .phone header{top:6%;width:89%}
+ #pad{top:58%;width:45%;height:72%}
+ #pad:before{width:52vmin;height:52vmin}
+ #grab{top:58%;font-size:11vmin;width:max(112px,46vmin);height:max(112px,46vmin)}
+ #grab.super{background:#ffba1a;color:#492344;text-shadow:0 3px white;box-shadow:0 8px #662746,0 0 0 12px #fff5bd}
+ #grab.super:before{content:"SUPER";display:block;font-size:.55em}
+}
+@media(max-height:340px){.phone .card{padding:.6em;gap:.28em;font-size:14px}}
