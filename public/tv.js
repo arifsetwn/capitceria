@@ -1,8 +1,9 @@
+import {music} from './music.js'
 import {modes,lowMemory,resolution} from './quality.js'
 import {app,send} from './main.js'
-import {board,move,names,labels,populate,hop,aim,award} from './game.js'
+import {board,move,names,labels,populate,hop,aim,award,lockGrip} from './game.js'
 import {configure,lobby,arena,albumArt} from './art.js'
-const g={mode:'lobby',id:0,sound:false,training:true}
+const g={mode:'lobby',id:0,sound:true,training:true}
 const albumKey='capit.album.v1'
 g.album=labels.map(()=>0)
 try{
@@ -20,20 +21,22 @@ function tone(freq,duration=.12){
  osc.connect(gain).connect(audio.destination)
  osc.start();osc.stop(audio.currentTime+duration)
 }
-function sound(){
- if(!audio&&window.AudioContext)audio=new AudioContext()
- const unlock=g.sound&&audio?.state==='suspended'&&navigator.userActivation?.isActive
- audio?.resume().then(()=>{
-  document.querySelector('#sound').textContent=g.sound?'Suara aktif':'Suara mati'
- }).catch(()=>{})
- g.sound=unlock||!g.sound
- if(g.sound)tone(660)
+let playMusic
+function updateAudio(){
+ const enabled=g.sound&&!document.hidden
+ playMusic?.(enabled)
+ const fallback=enabled&&audio?.state!=='running'
  document.querySelector('#sound').textContent=g.sound?'Suara aktif':'Suara mati'
+ if(g.mode!=='lobby')send({music:fallback})
+}
+function unlock(){
+ if(g.sound&&audio?.state==='suspended')audio.resume().catch(()=>{})
+}
+function sound(){
+ g.sound=!g.sound
+ unlock()
+ updateAudio()
  if(g.mode==='pause')sync()
- if(g.sound&&audio?.state==='suspended'){
-  document.querySelector('#sound').textContent='Tekan OK untuk suara'
-  document.querySelector('#sound').focus()
- }
 }
 const qualityKey='capit.quality'
 let quality='Auto',limited=lowMemory(navigator),width,canvas
@@ -77,6 +80,15 @@ export function start(){
  document.fonts.ready.then(wake)
  panel=document.querySelector('#panel')
  document.querySelector('#sound').onclick=sound
+ try{
+  audio=new AudioContext()
+  playMusic=music(audio)
+  audio.onstatechange=updateAudio
+  unlock()
+ }catch{}
+ updateAudio()
+ for(const event of ['keydown','pointerdown','touchend'])window.addEventListener(event,unlock)
+ document.addEventListener('visibilitychange',updateAudio)
  document.querySelector('#exit').onclick=()=>input({type:'confirm'})
  window.onkeydown=e=>{
   const buttons=[...app.querySelectorAll('button:not([hidden])')]
@@ -155,7 +167,7 @@ function input({type,x,y}){
   if(type==='pause')show('pause')
   if(type==='skip'&&g.training){g.training=false;reset();show('aim')}
   if(type==='grab'){
-   g.focus=aim(g)
+   g.focus=lockGrip(g)
    if(!g.training)g.left--
    g.anim=0;g.notice='';show('grab')
   }
@@ -168,7 +180,7 @@ export function receive(m){
   panel.querySelector('b').textContent=m.url.split('//')[1]
   panel.querySelector('strong').textContent=m.code
  }
- if(m.joined){reset();show('ready')}
+ if(m.joined){reset();show('ready');updateAudio()}
  if(m.input?.id===g.id)input(m.input)
  if(m.left)location.reload()
 }
@@ -177,10 +189,13 @@ function advance(dt){
  g.anim+=dt
  const {hit}=g.focus
  if(old<.8&&g.anim>=.8)tone(170)
+ if(g.focus.slip&&old<1.55&&g.anim>=1.55){
+  tone(520,.18);setTimeout(()=>tone(310,.25),110)
+ }
  if(old<3.1&&g.anim>=3.1){
   g.notice=award(g)
   g.unique=[...new Set(g.prizes)]
-  if(hit){
+  if(hit&&!g.focus.slip){
    if(!g.training){
     try{localStorage.setItem(albumKey,JSON.stringify(g.album))}
     catch{g.temporary=true}

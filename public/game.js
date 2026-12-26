@@ -53,9 +53,13 @@ export function aim(g){
   caught.push(...g.items.filter(v=>v!==focus.item&&distance(v)<=1.5)
    .sort((a,b)=>distance(a)-distance(b)).slice(0,2))
  }
- return {...focus,caught}
+ const offset=focus.hit?Math.hypot(focus.item.x-x,focus.item.y-y):0
+ const risk=!g.training&&!g.power&&focus.hit&&focus.item.type<6&&offset>.15
+  ? Math.min(.65,.15+2*(offset-.15)):0
+ return {...focus,caught,risk}
 }
 export function award(g,random=Math.random){
+ if(g.focus.slip)return 'Yah, lepas! Bidik lebih ke tengah.'
  const {caught,near}=g.focus
  if(!caught.length)return near?'Hampir! Geser sedikit ke tengah.':'Arahkan cincin ke boneka.'
  g.items=g.items.filter(v=>!caught.includes(v))
@@ -79,4 +83,11 @@ export function award(g,random=Math.random){
  }
  if(caught.length>1)messages.unshift('Super! '+caught.length+' tangkapan')
  return messages.join('  ·  ')
+}
+
+// Roll once when the claw locks. A central grip and the power-up are safe.
+export function lockGrip(g,random=Math.random){
+ const focus=aim(g)
+ if(focus.risk>0&&random()<focus.risk)focus.slip=true
+ return focus
 }

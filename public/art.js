@@ -227,7 +227,7 @@ export function arena(g,t){
  const {items,pos,training,anim}=g
  const [x,y]=project(pos)
  let cx=x,cy=207,closed=0
- const {hit,near,item,caught}=g.focus
+ const {hit,near,item,caught,slip,risk}=g.focus
  const scale=g.power?1.23:.86
  const u=anim
  if(u>=0){
@@ -237,13 +237,14 @@ export function arena(g,t){
   cx+=(171-x)*ramp(1.74,2.5)
   cy+=263*ramp(1.74,2.5)
  }
+ if(slip&&u>=1.55)closed=Math.max(0,1-(u-1.55)*6)
  rearFinger(cx,cy,scale)
  for(const v of items){
   const [a,b]=project(v)
   oval(a,b+48,68,19,'#16558140')
-  if(u>=1&&(caught.includes(v)||(!hit&&v===item&&near&&u<1.64)))continue
-  const laughing=v===item&&!hit&&near&&u>=1.64
-  const chosen=caught.includes(v)
+  if(u>=1&&((caught.includes(v)&&(!slip||u<2.08))||(!hit&&v===item&&near&&u<1.64)))continue
+  const laughing=v===item&&((!hit&&near&&u>=1.64)||(slip&&u>=2.08))
+  const chosen=caught.includes(v)&&!laughing
   const bounce=laughing?Math.abs(Math.sin(t*13))*12:(v.jump||0)*14
   const blink=!light&&(t+a)%7<.15
   const size=.89+v.y*.045
@@ -266,12 +267,18 @@ export function arena(g,t){
   }
   oval(x,y,75,66,'#ffffff15')
   c.lineWidth=12;c.strokeStyle=navy;c.stroke()
-  c.lineWidth=7;c.strokeStyle=hit?'#dfff00':white;c.stroke()
+  c.lineWidth=7;c.strokeStyle=risk?'#ff9526':hit?'#dfff00':white;c.stroke()
   c.setLineDash([])
   if(hit)for(let i of [-1,1])star(x+i*77,y,19,gold,4)
  }
  oval(172,644,92,27,navy,6)
- if(hit&&u>=1&&u<3.1){
+ if(risk&&u<0)text('Cengkeraman lemah',800,262,38,gold,9)
+ if(slip&&u>=1.55&&u<2.08){
+  const [a,b]=project(item)
+  const f=(u-1.55)/.53
+  const start=297+(y-297)*(.19/.74)
+  plush(item.type,x+(a-x)*f,start+(b-start)*f*f,1,f*.55,true)
+ }else if(hit&&u>=1&&u<(slip?1.55:3.1)){
   c.save()
   c.beginPath();c.rect(0,0,1600,u>2.5?646:900);c.clip()
   caught.forEach((v,i)=>{

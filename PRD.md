@@ -78,11 +78,11 @@ Gunakan jarak pada bidang lantai sebelum proyeksi ke layar agar baris belakang s
 
 | Jarak ke pusat | Hasil yang terlihat | Pesan TV |
 | --- | --- | --- |
-| Hingga R | Capit mengantar boneka ke corong | “Dapat Bebek!” |
+| Hingga R | Capit mengangkat boneka. Cengkeraman lemah dapat terlepas sebelum sampai ke corong | “Dapat Bebek!” |
 | Lebih dari R hingga 1,5 R | Boneka terangkat sedikit lalu terlepas ke tempat semula | “Hampir! Geser sedikit ke tengah.” |
 | Lebih dari 1,5 R atau area kosong tanpa sasaran dekat | Capit menutup kosong | “Arahkan cincin ke boneka.” |
 
-Indikator tepat dan hasil tangkapan memakai perhitungan yang sama. Tidak ada peluang gagal acak. Jika dua boneka sama dekat, gunakan urutan posisi tetap. Durasi dari penekanan hingga hasil maksimal 5 detik. Setelah hadiah masuk corong, posisinya menjadi kosong hingga sesi selesai.
+Indikator tepat dan hasil tangkapan memakai perhitungan yang sama. Dalam sesi biasa, bidikan hingga 0,15 satuan dari pusat aman. Di atas 0,15 hingga 0,4, cincin oranye menandakan risiko boneka lepas sebesar 15–65%. Peluang dihitung sekali saat menekan CAPIT. Latihan, Super Capit, sandal dan kotak tidak terkena risiko ini. Jika dua boneka sama dekat, gunakan urutan posisi tetap. Durasi dari penekanan hingga hasil maksimal 5 detik. Setelah hadiah masuk corong, posisinya menjadi kosong hingga sesi selesai.
 
 ### Syarat lulus
 
@@ -187,7 +187,7 @@ Gunakan tabel ini sejak fase terkait dan ulangi seluruh pengujian pada versi cal
 | Mulai dari lobi | Sedikitnya 4 dari 5 keluarga baru berhasil menghubungkan HP dan mulai latihan dalam 30 detik tanpa bantuan fasilitator |
 | Keterbacaan | Dari 3 meter, minimal 4 dari 5 pemain dapat menyebut sisa kesempatan, waktu, dan progres dengan benar pada TV 32 inci 720p |
 | Membaca kedalaman | Setelah latihan, minimal 4 dari 5 pemain dapat mengambil boneka yang ditunjuk di baris belakang dalam dua percobaan |
-| Keadilan | Uji 24 posisi latihan dan 26 posisi permainan, batas R dan 1,5 R, serta area kosong. Setiap indikator tepat menghasilkan hadiah |
+| Keadilan | Uji 24 posisi latihan dan 26 posisi permainan, batas R dan 1,5 R, serta area kosong. Cincin hijau menjamin hadiah. Uji boneka lepas dan bertahan saat cincin oranye |
 | Kontrol | Di Wi-Fi rumah yang stabil, persentil ke-95 waktu dari sentuhan hingga respons terlihat di TV maksimal 150 ms |
 | Ketahanan | Main 10 sesi berturut-turut di TV RAM 2 GB tanpa muat ulang atau macet. Minimal 95% interval satu detik selama bermain mencapai 30 fps |
 | Pemulihan | Putuskan HP saat membidik dan mengangkat. Sambung kembali dalam 60 detik tanpa hadiah ganda atau kesempatan hilang |

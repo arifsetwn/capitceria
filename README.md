@@ -12,7 +12,9 @@ Buka alamat jaringan yang ditampilkan terminal pada TV. Sambungkan HP ke Wi-Fi y
 
 Tekan Mulai di HP. Geser joystick ke arah boneka hingga cincin utuh, lalu tekan CAPIT. Latihan bebas waktu bisa dilewati. Setelah itu kumpulkan tiga jenis boneka dalam enam kesempatan. Pilih Lanjut untuk memulai giliran berikutnya.
 
-Suara awal mati. Aktifkan melalui tombol TV dengan arah dan OK atau lewat Jeda di HP. Bila browser membutuhkan interaksi lokal, tekan OK di TV. Escape membuka konfirmasi keluar.
+Musik piano mainan dan efek suara aktif secara default. Jika TV memblokir autoplay, musik dimulai di HP saat menekan Mulai. Interaksi di TV dapat memindahkan musik kembali ke TV. Atur suara melalui TV atau Jeda di HP.
+
+Cincin oranye menandakan cengkeraman lemah. Geser ke tengah sampai cincin hijau agar boneka tidak lepas saat ditarik. Latihan dan Super Capit bebas risiko lepas. Escape membuka konfirmasi keluar.
 
 ![Arena permainan](docs/arena.png)
 

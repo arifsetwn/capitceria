@@ -1,7 +1,21 @@
-import {app,send} from './main.js'
+import {music} from './music.js'
+let audio,playMusic,fallback=false
+function startMusic(){
+ if(!fallback)return
+ try{
+  if(!audio){
+   audio=new AudioContext()
+   playMusic=music(audio)
+  }
+  audio.resume().catch(()=>{})
+  playMusic(true)
+ }catch{}
+}
+import {app,send,socket} from './main.js'
 let state={},pointer,origin,interval
 export function start(){
  app.className='phone'
+ socket.addEventListener('close',()=>audio?.close())
  app.innerHTML='<form class="card"><h1>Capit Ceria</h1>Masukkan kode di TV<input aria-label="Kode" pattern="[0-9]{6}" required inputmode="numeric" maxlength="6"><button>Hubungkan</button><small></small></form>'
  const form=app.querySelector('form')
  form.onsubmit=e=>{e.preventDefault();send({type:'join',code:form.querySelector('input').value})}
@@ -49,6 +63,12 @@ function controls(){
  document.querySelector('#grab').onpointerdown=()=>{stop();action('grab')}
 }
 export function receive({error,state:s}){
+ const enabled=s?.music
+ if(enabled!==undefined){
+  fallback=enabled
+  playMusic?.(enabled)
+  return
+ }
  if(error){app.querySelector('small').textContent=error;return}
  if(!s)return
  stop()
@@ -62,11 +82,11 @@ export function receive({error,state:s}){
  album:'Lihat album di TV'+btn('back','Kembali'),
  next:'Giliran berikutnya'+btn('next','Lanjut')+album+end,
  result:s.message+btn('again','Main lagi')+album+end,
- pause:'Jeda'+btn('resume','Lanjut')+btn('sound','Suara TV '+(sound?'aktif':'mati'))+album+end,
+ pause:'Jeda'+btn('resume','Lanjut')+btn('sound','Suara '+(sound?'aktif':'mati'))+album+end,
  confirm:'Akhiri sesi?'+btn('cancel','Batal')+btn('end','Akhiri sesi'),
  grab:'Lihat TV…'
  }
- app.innerHTML=mode==='aim'?'<header>● Terhubung '+(training?btn('skip','Lewati latihan'):'')+btn('pause','Jeda')+'</header><div id="pad"><div id="knob"></div></div><button id="grab">CAPIT</button>':'<section class="card">'+screens[mode]+'</section>'
+ app.innerHTML=mode==='aim'?'<header>● Terhubung '+(training?btn('skip','Lewati latihan'):'')+btn('pause','Jeda')+'</header><div id="pad"><div id="knob"></div></div><button id="grab">CAPIT</button>':'<section class="card menu">'+screens[mode].replace('<button','<div class="actions"><button')+(mode==='grab'?'':'</div>')+'</section>'
  if(mode==='aim'){
   controls()
   if(s.power)document.querySelector('#grab').classList.add('super')
@@ -74,6 +94,7 @@ export function receive({error,state:s}){
  orient()
  if(['next','result'].includes(mode))navigator.vibrate?.(70)
  app.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{
+  if(['start','resume','again','next'].includes(b.dataset.action))startMusic()
   if(b.dataset.action==='start'&&app.requestFullscreen){
    app.requestFullscreen().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})
   }

@@ -57,3 +57,17 @@ test('Auto mendeteksi TV dan RAM kecil, pilihan manual diutamakan',()=>{
  assert.equal(resolution('Ringan',false),1280)
  assert.equal(resolution('Penuh',true),1600)
 })
+
+import {lockGrip} from '../public/game.js'
+test('jepitan lemah bisa jatuh tanpa mengubah album atau arena',()=>{
+ const g={items:[{type:0,x:0,y:0}],pos:{x:.35,y:0},prizes:[],album:[0]}
+ g.focus=lockGrip(g,()=>.1)
+ assert.equal(g.focus.slip,true)
+ assert.match(award(g),/lepas/)
+ assert.deepEqual(g.album,[0])
+ assert.equal(g.items.length,1)
+ assert.equal(lockGrip(g,()=>.99).slip,undefined)
+ for(const safe of [{training:true},{power:true},{pos:{x:0,y:0}}]){
+  assert.equal(lockGrip({...g,...safe},()=>0).risk,0)
+ }
+})

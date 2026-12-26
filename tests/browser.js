@@ -8,6 +8,13 @@ try{
  const errors=[]
  for(const p of [tv,hp])p.on('pageerror',e=>{console.error(e);errors.push(e)})
  await tv.addInitScript(()=>Object.defineProperty(navigator,'deviceMemory',{value:2}))
+ for(const page of [tv,hp])await page.addInitScript(()=>{
+  const start=AudioBufferSourceNode.prototype.start
+  AudioBufferSourceNode.prototype.start=function(...args){
+   window.track=this
+   return start.apply(this,args)
+  }
+ })
  await tv.goto(base)
  const code=await tv.locator('strong').innerText()
  const quality=tv.locator('#quality')
@@ -49,8 +56,14 @@ try{
  await hp.mouse.move(156,200)
  await hp.waitForTimeout(205)
  await hp.mouse.up()
+ const playing=()=>window.track?.context.state==='running'&&window.track.loop&&window.track.buffer.getChannelData(0).some(v=>Math.abs(v)>.01)
+ assert(await tv.evaluate(playing)||await hp.evaluate(playing))
  await press('Jeda')
- await press('Suara TV mati')
+ await hp.getByText('Suara aktif').waitFor()
+ await hp.screenshot({path:'/tmp/capit-pause.png'})
+ assert(await hp.locator('.actions button').evaluateAll(bs=>bs.every(b=>b.offsetHeight>=48)))
+ await press('Suara aktif')
+ await press('Suara mati')
  await press('Lanjut')
  await press('CAPIT')
   await hp.getByText('Lihat TV…').waitFor({timeout:2000})
