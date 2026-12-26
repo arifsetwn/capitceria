@@ -5,7 +5,7 @@ import WebSocket from 'ws'
 const origin=process.argv[2]||'http://localhost:5198'
 const expected=process.argv[3]||origin
 const timeout=setTimeout(()=>{throw Error('Timeout')},15000)
-for(const path of ['/healthz','/','/hp','/main.js','/quality.js','/title.woff2','/body.woff2']){
+for(const path of ['/favicon.svg','/favicon.ico','/healthz','/','/hp','/main.js','/quality.js','/title.woff2','/body.woff2']){
  const res=await fetch(origin+path)
  assert.equal(res.status,200,path)
  assert((await res.arrayBuffer()).byteLength>0)

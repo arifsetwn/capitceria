@@ -17,9 +17,9 @@ const server=http.createServer(async(req,res)=>{
  }
  const file=path==='/'||path==='/hp'?'/index.html':path
  try{
-  if(!/^\/[\w-]+\.(js|html|css|woff2)$/.test(file)) throw Error()
+  if(!/^\/[\w-]+\.(js|html|css|svg|ico|woff2)$/.test(file)) throw Error()
   const data=await readFile(fonts[file]?'node_modules/@fontsource/'+fonts[file]:'public'+file)
-  res.writeHead(200,{'Content-Type':{html:'text/html',css:'text/css',js:'text/javascript',woff2:'font/woff2'}[file.split('.')[1]],'Cache-Control':'no-store'})
+  res.writeHead(200,{'Content-Type':{svg:'image/svg+xml',ico:'image/x-icon',html:'text/html',css:'text/css',js:'text/javascript',woff2:'font/woff2'}[file.split('.')[1]],'Cache-Control':'no-store'})
   res.end(data)
  }catch{res.writeHead(404).end()}
 })
