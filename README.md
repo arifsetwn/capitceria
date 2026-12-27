@@ -1,7 +1,7 @@
 # Capit Ceria
 
 [Panduan deploy Dokploy](DOKPLOY.md)
-Game mesin capit keluarga untuk browser TV dan HP. Jalankan dengan Node.js 22 dari folder proyek.
+Game mesin capit Arcade untuk browser TV dan HP. Jalankan dengan Node.js 22 dari folder proyek.
 
 ```sh
 npm ci
@@ -14,9 +14,12 @@ Tekan Mulai di HP. Geser joystick ke arah boneka hingga cincin utuh, lalu tekan 
 
 Musik piano mainan dan efek suara aktif secara default. Jika TV memblokir autoplay, musik dimulai di HP saat menekan Mulai. Interaksi di TV dapat memindahkan musik kembali ke TV. Atur suara melalui TV atau Jeda di HP.
 
-Cincin oranye menandakan cengkeraman lemah. Geser ke tengah sampai cincin hijau agar boneka tidak lepas saat ditarik. Latihan dan Super Capit bebas risiko lepas. Escape membuka konfirmasi keluar.
+Cincin oranye menandakan cengkeraman lemah. Geser ke tengah sampai cincin hijau agar boneka tidak lepas saat ditarik. Saat boneka terangkat dengan cincin oranye, tunggu aba-aba TEKAN! lalu ketuk KENCANGKAN dalam satu detik. Jangan menahan tombol CAPIT. Latihan bisa diulang. Escape membuka konfirmasi keluar.
 
 ![Arena permainan](docs/arena.png)
+
+![Aba-aba TV](docs/arcade.png)
+![Penyelamatan di HP](docs/kencangkan.png)
 
 ## Pengujian
 
@@ -24,13 +27,13 @@ Jalankan `npm test` untuk logika sasaran dan rel. Dengan server aktif di port ba
 
 Fase 5 belum diterapkan. Menutup tab HP mengakhiri ruang. Pengujian TV fisik, jarak pandang, latensi, dan ketahanan sesi masih diperlukan.
 
-## Fitur keluarga
+## Arcade · 15 detik per giliran
 
 Putar HP ke lanskap setelah tersambung. Jika rotasi otomatis terkunci, aktifkan rotasi di perangkat. Kembali ke potret saat membidik akan menjeda permainan.
 
-- Pada giliran keempat, arahkan Super Capit hingga cincin utuh. Bintang emas menunjukkan hingga tiga benda yang akan terangkat.
-- Kejar boneka nakal berbintang merah. Ia berhenti saat dibidik tepat.
-- Coba Mystery Box untuk mendapatkan boneka kejutan. Sandal masuk album tanpa menambah jenis boneka dalam misi.
+- Setelah tiga giliran berturut-turut tanpa boneka, Super Capit aktif sekali pada giliran berikutnya. Bidik tepat untuk mengangkat hingga dua benda.
+- Bidik saat boneka nakal tidur. Tanda seru muncul sebelum ia melompat.
+- Coba Mystery Box untuk mendapatkan boneka kejutan. Tebak isinya dari dua pilihan di TV. Duplikat bisa muncul. Sandal masuk album tanpa menambah progres. Temukan boneka yang memakai pasangannya untuk meraih lencana Sandal Cinderella.
 - Tekan **Album Koleksi** di HP untuk melihat delapan koleksi di TV. Data tersimpan di browser TV pada alamat yang sama. Menghapus data situs juga menghapus album.
 
 ![Controller lanskap](docs/controller.png)
@@ -47,3 +50,6 @@ Gunakan tombol kualitas di sebelah pengaturan suara pada lobi atau saat jeda. Pi
 Lobi dibatasi hingga 20 fps. Layar statis seperti jeda dan album berhenti menggambar sampai ada perubahan. Semua mode menggunakan kembali gambar boneka diam. Cincin, gerakan, ekspresi, dan aturan hadiah tetap aktif.
 
 Jalankan `npm run perf` saat server aktif untuk mengukur laju gambar dan waktu tugas browser di Chrome pada CPU yang diperlambat 4×. Simulasi mengatur nilai deviceMemory ke 2 untuk menguji pemilihan mode. Simulasi tidak membatasi RAM fisik. Periksa juga pada TV target.
+
+
+Jalankan `node tests/rescue.js` untuk memeriksa respons ketukan dan jeda. Untuk evaluasi tingkat kesulitan, browser TV menyimpan 20 sesi Arcade lengkap terbaru di localStorage dengan kunci `capit.arcade.sessions`. Catatan hanya berisi jumlah boneka, hasil penyelamatan, status Super Capit, jumlah jenis, dan lencana. Latihan tidak dihitung.

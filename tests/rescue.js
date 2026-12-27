@@ -1,0 +1,30 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'chrome'})
+try{
+ const base='http://127.0.0.1:5198'
+ const tv=await browser.newPage({viewport:{width:1280,height:720}})
+ const hp=await browser.newPage({viewport:{width:844,height:390},hasTouch:true})
+ const press=name=>hp.getByRole('button',{name,exact:true}).tap()
+ await tv.goto(base)
+ await hp.goto(base+'/hp?code='+await tv.locator('strong').innerText())
+ await press('Mulai')
+ await press('CAPIT')
+ await hp.locator('.tighten').tap()
+ await tv.getByText(/Terlalu cepat/).waitFor()
+ await press('Ulangi latihan')
+ await press('CAPIT')
+ await hp.locator('.tighten.go').waitFor()
+ await Promise.all([tv.screenshot({path:'/tmp/arcade-tv.png'}),hp.screenshot({path:'/tmp/arcade-hp.png'})])
+ await tv.getByText(/Terlambat/).waitFor()
+ await press('Ulangi latihan')
+ await press('CAPIT')
+ await hp.locator('.tighten').waitFor()
+ await press('Jeda')
+ await hp.waitForTimeout(1800)
+ await press('Lanjut')
+ await hp.locator('.tighten.go').tap()
+ await tv.getByText(/Dapat /).waitFor()
+ assert.equal(await tv.evaluate(()=>localStorage.getItem('capit.album.v1')),null)
+ console.log('OK: ketukan awal, terlambat, jeda, penyelamatan dan album latihan')
+}finally{await browser.close()}

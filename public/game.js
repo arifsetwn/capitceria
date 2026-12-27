@@ -14,7 +14,7 @@ export function target(items,x,y){
   const distance=Math.hypot(x-t.x,y-t.y)
   if(distance<d){item=t;d=distance}
  }
- return {item,hit:d<=.40000001,near:d<=.60000001}
+ return {item,hit:d<=.32000001,near:d<=.60000001}
 }
 export function move(pos,stick,dt){
  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n))
@@ -36,13 +36,14 @@ export function populate(items,random=Math.random){
  runner.home=runner.x
  return items
 }
-export function hop(items,elapsed,pos){
+export function hop(items,elapsed){
  const v=items.find(t=>t.home!=null)
- if(!v||Math.hypot(v.x-pos.x,v.y-pos.y)<=.41)return
+ if(!v)return
  const phase=elapsed%3
- const swing=Math.sin(phase*Math.PI*2/3)
- v.x=v.home+.32*swing
- v.jump=Math.abs(swing)
+ v.sleeping=phase<1.7
+ v.warning=phase>=1.7&&phase<2.2
+ v.jump=phase<2.2?0:Math.sin((phase-2.2)*Math.PI/.8)
+ v.x=v.home+.42*v.jump*(Math.floor(elapsed/3)%2?-1:1)
 }
 export function aim(g){
  const {x,y}=g.pos
@@ -51,15 +52,32 @@ export function aim(g){
  if(g.power&&focus.hit){
   const distance=v=>Math.hypot(v.x-x,v.y-y)
   caught.push(...g.items.filter(v=>v!==focus.item&&distance(v)<=1.5)
-   .sort((a,b)=>distance(a)-distance(b)).slice(0,2))
+   .sort((a,b)=>distance(a)-distance(b)).slice(0,1))
  }
  const offset=focus.hit?Math.hypot(focus.item.x-x,focus.item.y-y):0
- const risk=!g.training&&!g.power&&focus.hit&&focus.item.type<6&&offset>.15
-  ? Math.min(.65,.15+2*(offset-.15)):0
+ const risk=!g.power&&focus.hit&&focus.item.type<6&&offset>.08000001
  return {...focus,caught,risk}
 }
+export function lockGrip(g,random=Math.random){
+ const focus=aim(g)
+ if(focus.caught.some(v=>v.type===BOX)){
+  focus.prize=Math.floor(random()*6)
+  const fake=(focus.prize+1+Math.floor(random()*5))%6
+  focus.choices=random()<.5?[fake,focus.prize]:[focus.prize,fake]
+ }
+ return focus
+}
+export function rescueResult(seconds){
+ return seconds<.6?'early':seconds<1.6?'saved':'late'
+}
+export function finishTurn(g){
+ const won=!g.focus.slip&&g.focus.caught.some(v=>v.type!==SANDAL)
+ g.misses=won?0:g.misses+1
+ if(g.power)g.usedPower=true
+ g.power=g.left>0&&!g.usedPower&&g.misses>=3
+}
 export function award(g,random=Math.random){
- if(g.focus.slip)return 'Yah, lepas! Bidik lebih ke tengah.'
+ if(g.focus.slip)return g.focus.result==='early'?'Terlalu cepat! Tunggu TEKAN!':'Terlambat! Boneka lepas.'
  const {caught,near}=g.focus
  if(!caught.length)return near?'Hampir! Geser sedikit ke tengah.':'Arahkan cincin ke boneka.'
  g.items=g.items.filter(v=>!caught.includes(v))
@@ -74,20 +92,22 @@ export function award(g,random=Math.random){
   }
   let prize=type
   if(type===BOX){
-   const missing=names.map((_,i)=>i).filter(i=>!g.prizes.includes(i))
-   prize=missing.length?missing[Math.floor(random()*missing.length)]:Math.floor(random()*6)
+   prize=g.focus.prize
    g.album[prize]++
    messages.push('Isi kotak: '+names[prize]+'!')
   }else if(caught.length===1)messages.push('Dapat '+names[type]+'!')
   g.prizes.push(prize)
  }
+ if(g.partner&&caught.includes(g.partner)){
+  g.badge=true
+  g.model=g.partner
+  g.partner=null
+  messages.push('Sandal Cinderella lengkap!')
+ }
+ if(caught.some(v=>v.type===SANDAL)){
+  const dolls=g.items.filter(v=>v.type<6)
+  g.partner=dolls[Math.floor(random()*dolls.length)]
+ }
  if(caught.length>1)messages.unshift('Super! '+caught.length+' tangkapan')
  return messages.join('  ·  ')
-}
-
-// Roll once when the claw locks. A central grip and the power-up are safe.
-export function lockGrip(g,random=Math.random){
- const focus=aim(g)
- if(focus.risk>0&&random()<focus.risk)focus.slip=true
- return focus
 }

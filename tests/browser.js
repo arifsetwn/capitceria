@@ -51,11 +51,6 @@ try{
  await tv.getByText('Jeda',{exact:true}).waitFor()
  await hp.setViewportSize({width:844,height:390})
  await press('Lanjut')
- await hp.mouse.move(220,200)
- await hp.mouse.down()
- await hp.mouse.move(156,200)
- await hp.waitForTimeout(205)
- await hp.mouse.up()
  const playing=()=>window.track?.context.state==='running'&&window.track.loop&&window.track.buffer.getChannelData(0).some(v=>Math.abs(v)>.01)
  assert(await tv.evaluate(playing)||await hp.evaluate(playing))
  await press('Jeda')
@@ -66,37 +61,28 @@ try{
  await press('Suara mati')
  await press('Lanjut')
  await press('CAPIT')
-  await hp.getByText('Lihat TV…').waitFor({timeout:2000})
- await hp.locator('#grab').waitFor()
+ await hp.locator('.tighten.go').click()
+ await press('Mulai Arcade')
  await tv.screenshot({path:'/tmp/capit-play.png'})
  for(let i=0;i<6;i++){
   if(i)await press('Lanjut')
+  await hp.locator('#grab').waitFor()
   if(i===3){
-   await hp.locator('#grab.super').waitFor()
-   await tv.screenshot({path:'/tmp/capit-super.png'})
-  }
-  if(i===0||i===3){
+   await hp.locator('#grab.super').waitFor({timeout:2500})
    await hp.mouse.move(220,200)
    await hp.mouse.down()
-   await hp.mouse.move(i===3?284:156,200)
-   await hp.waitForTimeout(205)
+   await hp.mouse.move(156,200)
+   await hp.waitForTimeout(180)
    await hp.mouse.up()
   }
   await hp.locator('#grab').click()
   await hp.getByText('Lihat TV…').waitFor({timeout:2000})
   if(i===3){
-   await hp.waitForTimeout(1800)
-   await tv.screenshot({path:'/tmp/capit-triple.png'})
    await hp.getByText('Giliran berikutnya',{exact:false}).waitFor()
    const counts=await tv.evaluate(()=>JSON.parse(localStorage.getItem('capit.album.v1')))
-   assert.equal(counts.slice(0,7).reduce((a,b)=>a+b),4)
-  }
-  if(i===0){
-   await hp.getByText('Giliran berikutnya',{exact:false}).waitFor()
-   await tv.getByText(/1 jenis terkumpul/).waitFor({timeout:2000})
+   assert.equal(counts.slice(0,7).reduce((a,b)=>a+b),2)
    await press('Album Koleksi')
-   await tv.getByText('Album Koleksi · 1/8').waitFor()
-   await tv.screenshot({path:'/tmp/capit-album.png'})
+   await tv.locator('.album').waitFor()
    await press('Kembali')
   }
  }

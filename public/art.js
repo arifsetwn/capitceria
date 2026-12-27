@@ -246,11 +246,14 @@ export function arena(g,t){
   const laughing=v===item&&((!hit&&near&&u>=1.64)||(slip&&u>=2.08))
   const chosen=caught.includes(v)&&!laughing
   const bounce=laughing?Math.abs(Math.sin(t*13))*12:(v.jump||0)*14
-  const blink=!light&&(t+a)%7<.15
+  const blink=v.sleeping||(!light&&(t+a)%7<.15)
   const size=.89+v.y*.045
-  if(!chosen&&!laughing&&!bounce&&!blink)resting(v.type,a,b,size)
-  else plush(v.type,a,b-bounce,size,chosen?.055*Math.sin(t*24):(v.jump||0)*.13,blink,1,laughing?'laugh':chosen?'nervous':'')
-  if(v.home!=null)star(a+47,b-46-bounce,15,'#ff4172')
+  if(!chosen&&!laughing&&!bounce&&!blink&&!v.warning)resting(v.type,a,b,size)
+  else plush(v.type,a,b-bounce,size,(chosen||v.warning) ? .055*Math.sin(t*24) : (v.jump||0)*.13,blink,1,laughing?'laugh':chosen?'nervous':'')
+  if(v.home!=null)text(v.sleeping?'Zzz':v.warning?'!!':'★',a+44,b-49-bounce,32,gold,6)
+  if(v===g.partner)plush(6,a+38,b+44,.49,.4)
+  if(v===g.partner&&chosen&&u>=0)star(a,b-80,20)
+
   if(g.power&&chosen&&u<0)star(a,b-54,19)
  }
  if(u<0){
@@ -272,7 +275,7 @@ export function arena(g,t){
   if(hit)for(let i of [-1,1])star(x+i*77,y,19,gold,4)
  }
  oval(172,644,92,27,navy,6)
- if(risk&&u<0)text('Cengkeraman lemah',800,262,38,gold,9)
+ if(risk&&u<0)text('Tunggu aba-aba TEKAN!',800,262,38,gold,9)
  if(slip&&u>=1.55&&u<2.08){
   const [a,b]=project(item)
   const f=(u-1.55)/.53
@@ -286,7 +289,7 @@ export function arena(g,t){
    const pull=Math.min(1,(u-1)*2)
    const dx=(i-(caught.length-1)/2)*66
    const drop=Math.max(0,u-2.65)**2*1150
-   plush(v.type,a+(cx+dx-a)*pull,b+(cy+(g.power?119:90)-b)*pull+drop,caught.length>1?.71:1,Math.sin(u*19+i)*.17,false,.83,'wiggle')
+   plush(v.type,a+(cx+dx-a)*pull,b+(cy+(g.power?119:90)-b)*pull+drop+(g.rescue?12*g.wait:0),caught.length>1?.71:1,Math.sin((g.rescue?t:u)*19+i)*.17,false,.83,'wiggle')
   })
   c.restore()
  }
@@ -302,7 +305,40 @@ export function arena(g,t){
  text(Math.min(3,unique.length)+'/3',1420,118,50,white)
  if(g.time<=3&&!training&&u<0)text(String(Math.ceil(g.time)),164,287,78,gold,10)
  if(g.power&&u<0)text('SUPER CAPIT',528,116,35,gold)
- if(g.notice)text(g.notice,800,257,g.notice.length>42?34:46,white,12)
+ if(g.rescue){
+  const go=g.rescue==='go'
+  const gap=120*Math.max(0,1-g.wait/.6)
+  for(const side of [-1,1]){
+   const px=cx+side*(gap+8)
+   line([px,210,px,280],navy,19)
+   line([px,210,px,280],go?'#a5ff62':gold,12)
+  }
+  text(go?'TEKAN!':'Tunggu…',800,526,84,go?'#afff76':gold,15)
+ }else if(g.focus.choices&&u>=1&&u<3.1){
+  box(540,380,520,244,35,white,7)
+  text('Tebak isi kotak!',800,434,48)
+  for(const [i,type] of g.focus.choices.entries()){
+   const x=690+i*220
+   c.save()
+   c.filter='brightness(0.25)'
+   plush(type,x,532,.76)
+   c.restore()
+   text(labels[type],x,606,29)
+  }
+ }
+ if(g.notice){
+  text(g.notice,800,257,g.notice.length>42?32:46,white,12)
+  if(u>=3.1&&(!hit||slip)){
+   plush(g.left%6,800,565,1.3,.12*Math.sin(t*7),false,1,'laugh')
+   box(560,588,480,78,19,white,6)
+   text(['Aku duluan dong!','Kurang dikit!','Coba lagi, yuk!','Hampir saja!'][g.left%4],800,642,41)
+
+  }else if(g.badge&&caught.some(v=>v===g.model)){
+   plush(g.model.type,800,496,1.75,.15*Math.sin(t*7))
+   plush(6,866,582,.85,.32)
+   text('Sandal Cinderella',800,712,54,gold,12)
+  }
+ }
 }
 
 function special(type){

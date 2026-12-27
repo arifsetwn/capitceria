@@ -74,15 +74,15 @@ TV menjadi acuan posisi, waktu, dan hasil. Setiap percobaan memiliki nomor unik 
 
 ### Menentukan hasil
 
-Gunakan jarak pada bidang lantai sebelum proyeksi ke layar agar baris belakang sama adilnya dengan baris depan. Pilih boneka terdekat dari titik jatuh. R adalah radius sasaran boneka, dengan nilai awal 40% jarak minimum antarpusat posisi. Semua jenis memakai radius yang sama.
+Gunakan jarak pada bidang lantai sebelum proyeksi ke layar agar baris belakang sama adilnya dengan baris depan. Pilih boneka terdekat dari titik jatuh. R adalah radius sasaran boneka, dengan nilai awal 0,32 satuan lantai. Semua jenis memakai radius yang sama.
 
 | Jarak ke pusat | Hasil yang terlihat | Pesan TV |
 | --- | --- | --- |
 | Hingga R | Capit mengangkat boneka. Cengkeraman lemah dapat terlepas sebelum sampai ke corong | “Dapat Bebek!” |
-| Lebih dari R hingga 1,5 R | Boneka terangkat sedikit lalu terlepas ke tempat semula | “Hampir! Geser sedikit ke tengah.” |
-| Lebih dari 1,5 R atau area kosong tanpa sasaran dekat | Capit menutup kosong | “Arahkan cincin ke boneka.” |
+| Lebih dari R hingga 0,60 satuan | Boneka terangkat sedikit lalu terlepas ke tempat semula | “Hampir! Geser sedikit ke tengah.” |
+| Lebih dari 0,60 satuan atau area kosong tanpa sasaran dekat | Capit menutup kosong | “Arahkan cincin ke boneka.” |
 
-Indikator tepat dan hasil tangkapan memakai perhitungan yang sama. Dalam sesi biasa, bidikan hingga 0,15 satuan dari pusat aman. Di atas 0,15 hingga 0,4, cincin oranye menandakan risiko boneka lepas sebesar 15–65%. Peluang dihitung sekali saat menekan CAPIT. Latihan, Super Capit, sandal dan kotak tidak terkena risiko ini. Jika dua boneka sama dekat, gunakan urutan posisi tetap. Durasi dari penekanan hingga hasil maksimal 5 detik. Setelah hadiah masuk corong, posisinya menjadi kosong hingga sesi selesai.
+Indikator tepat dan hasil tangkapan memakai perhitungan yang sama. Dalam sesi biasa, bidikan hingga 0,08 satuan dari pusat aman. Di atas 0,08 hingga 0,32, tunggu 0,6 detik lalu ketuk KENCANGKAN dalam satu detik setelah TEKAN! muncul. Ketukan terlalu cepat atau terlambat membuat boneka jatuh. Super Capit, sandal dan kotak tidak perlu diselamatkan. Jika dua boneka sama dekat, gunakan urutan posisi tetap. Durasi dari penekanan hingga hasil maksimal 6,2 detik di luar jeda. Setelah hadiah masuk corong, posisinya menjadi kosong hingga sesi selesai.
 
 ### Syarat lulus
 
@@ -105,7 +105,7 @@ Indikator tepat dan hasil tangkapan memakai perhitungan yang sama. Dalam sesi bi
 | Ganti tangan | Tampilkan “Giliran berikutnya” beserta progres | Oper HP bila perlu, lalu ketuk **Lanjut** |
 | Hasil | Perlihatkan semua boneka, jumlah jenis unik, dan status misi | Pilih **Main lagi** atau **Akhiri sesi** |
 
-Latihan hanya muncul sebelum permainan pertama dalam satu koneksi. Satu percobaan latihan bebas waktu, tanpa mengurangi kesempatan. Arena diatur ulang setelah latihan. **Main lagi** mempertahankan koneksi dan mengacak ulang susunan. **Akhiri sesi** membatalkan kode lama dan menampilkan QR baru.
+Latihan hanya muncul sebelum permainan pertama dalam satu koneksi. Latihan bisa diulang, bebas waktu, tanpa mengurangi kesempatan. Arena diatur ulang setelah latihan. **Main lagi** mempertahankan koneksi dan mengacak ulang susunan. **Akhiri sesi** membatalkan kode lama dan menampilkan QR baru.
 
 ### Rak dan akhir permainan
 
@@ -187,7 +187,7 @@ Gunakan tabel ini sejak fase terkait dan ulangi seluruh pengujian pada versi cal
 | Mulai dari lobi | Sedikitnya 4 dari 5 keluarga baru berhasil menghubungkan HP dan mulai latihan dalam 30 detik tanpa bantuan fasilitator |
 | Keterbacaan | Dari 3 meter, minimal 4 dari 5 pemain dapat menyebut sisa kesempatan, waktu, dan progres dengan benar pada TV 32 inci 720p |
 | Membaca kedalaman | Setelah latihan, minimal 4 dari 5 pemain dapat mengambil boneka yang ditunjuk di baris belakang dalam dua percobaan |
-| Keadilan | Uji 24 posisi latihan dan 26 posisi permainan, batas R dan 1,5 R, serta area kosong. Cincin hijau menjamin hadiah. Uji boneka lepas dan bertahan saat cincin oranye |
+| Keadilan | Uji 24 posisi latihan dan 26 posisi permainan, batas R dan 0,60 satuan, serta area kosong. Cincin hijau menjamin hadiah. Uji boneka lepas dan bertahan saat cincin oranye |
 | Kontrol | Di Wi-Fi rumah yang stabil, persentil ke-95 waktu dari sentuhan hingga respons terlihat di TV maksimal 150 ms |
 | Ketahanan | Main 10 sesi berturut-turut di TV RAM 2 GB tanpa muat ulang atau macet. Minimal 95% interval satu detik selama bermain mencapai 30 fps |
 | Pemulihan | Putuskan HP saat membidik dan mengangkat. Sambung kembali dalam 60 detik tanpa hadiah ganda atau kesempatan hilang |
@@ -206,10 +206,10 @@ Nama, jumlah kesempatan, durasi bidik, dan toleransi jepitan masih berupa usulan
 
 - **Boneka Ekspresif** berkeringat saat terbidik, menggeliat saat terangkat, dan tertawa setelah lolos dari jepitan yang hampir tepat.
 - **Salah Capit** memberi satu sandal lucu. Kesempatan terpakai dan sandal masuk album tanpa menambah progres misi.
-- **Super Capit** aktif di giliran keempat. Bidik tepat satu benda agar dua benda terdekat dalam radius 1,5 satuan lantai ikut terangkat. Tanda bintang emas menunjukkan benda yang akan terangkat.
+- **Super Capit** aktif sekali setelah tiga giliran tanpa boneka. Bidik tepat satu benda agar satu benda terdekat dalam radius 1,5 satuan lantai ikut terangkat. Tanda bintang emas menunjukkan benda yang akan terangkat.
 - **Album Koleksi** menyimpan jumlah tangkapan enam jenis boneka, sandal, dan kotak di penyimpanan lokal browser TV. Buka lewat HP sebelum mulai, saat jeda, antargiliran, atau setelah bermain.
-- **Mystery Box** berisi satu boneka acak yang belum diperoleh pada sesi berjalan jika tersedia. Kotak dan isinya sama-sama tercatat di album.
-- **Boneka Nakal** bertanda bintang merah bergerak ke samping dan meloncat. Ia berhenti selama cincin tepat dan semua gerakan terkunci saat tombol ditekan.
+- **Mystery Box** berisi satu boneka acak yang bisa berupa duplikat. Kotak dan isinya sama-sama tercatat di album.
+- **Boneka Nakal** berpura-pura tidur, memberi tanda seru lalu meloncat ke samping. Ia tetap bergerak selama membidik dan semua gerakan terkunci saat tombol ditekan.
 
 ## Ide permainan untuk diuji berikutnya
 

@@ -61,3 +61,6 @@ header{position:absolute;top:4%;width:94%;display:flex;justify-content:space-bet
  .phone header button{min-height:48px;padding:.25em .8em;font-size:clamp(17px,5vmin,26px)}
  .phone header{z-index:1}
 }
+.cue{position:absolute;left:25%;top:58%;transform:translate(-50%,-50%);font-size:9vmin}
+#grab.tighten{font-size:5.5vmin;background:#634973}
+#grab.tighten.go{background:#aaff6c;color:#392445;text-shadow:none;box-shadow:0 0 0 12px #fff8b6,0 9px #442541}

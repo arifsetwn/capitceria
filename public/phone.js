@@ -35,7 +35,7 @@ const portrait=matchMedia('(orientation: portrait)')
 function orient(){
  stop()
  app.classList.toggle('rotate',portrait.matches&&!!state.mode)
- if(portrait.matches&&state.mode==='aim')action('pause')
+ if(portrait.matches&&(state.mode==='aim'||(state.mode==='grab'&&state.rescue)))action('pause')
 }
 window.onresize=orient
 window.onblur=document.onvisibilitychange=stop
@@ -78,7 +78,8 @@ export function receive({error,state:s}){
  const end=btn('confirm','Akhiri sesi')
  const {mode,training,sound}=s
  const screens={
- ready:'HP tersambung'+btn('start','Mulai')+album,
+ practice:'Latihan selesai'+btn('retry','Ulangi latihan')+btn('skip','Mulai Arcade'),
+ ready:'Capit Ceria · Arcade'+btn('start','Mulai')+album,
  album:'Lihat album di TV'+btn('back','Kembali'),
  next:'Giliran berikutnya'+btn('next','Lanjut')+album+end,
  result:s.message+btn('again','Main lagi')+album+end,
@@ -87,6 +88,12 @@ export function receive({error,state:s}){
  grab:'Lihat TV…'
  }
  app.innerHTML=mode==='aim'?'<header>● Terhubung '+(training?btn('skip','Lewati latihan'):'')+btn('pause','Jeda')+'</header><div id="pad"><div id="knob"></div></div><button id="grab">CAPIT</button>':'<section class="card menu">'+screens[mode].replace('<button','<div class="actions"><button')+(mode==='grab'?'':'</div>')+'</section>'
+ if(mode==='grab'&&s.rescue){
+  const go=s.rescue==='go'
+  app.innerHTML='<header>Arcade '+btn('pause','Jeda')+'</header><strong class="cue">'+(go?'TEKAN!':'Tunggu…')+'</strong><button id="grab" class="tighten '+(go?'go':'')+'">KENCANGKAN</button>'
+  document.querySelector('#grab').onpointerdown=()=>action('tighten')
+  if(go)navigator.vibrate?.(60)
+ }
  if(mode==='aim'){
   controls()
   if(s.power)document.querySelector('#grab').classList.add('super')
